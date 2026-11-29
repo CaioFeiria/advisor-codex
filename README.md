@@ -19,7 +19,18 @@ O principal ganho vem de pular a consulta nos pedidos claros e passar um resumo 
 
 ## Instalação
 
-Use o Codex local com suporte a skills e subagentes. No macOS ou Linux, execute na raiz do repositório clonado:
+Use o Codex local com suporte a skills e subagentes. Clone o repositório e entre na pasta. Você também pode baixar o ZIP pelo GitHub e abrir o terminal na pasta extraída.
+
+```sh
+git clone https://github.com/CaioFeiria/advisor-codex.git
+cd advisor-codex
+```
+
+Execute o bloco correspondente ao ambiente em que você roda o Codex.
+
+### macOS e Linux
+
+Use um terminal com Bash, Zsh ou outro shell compatível com POSIX. Se você roda o Codex dentro do WSL, execute este bloco no terminal da sua distribuição Linux.
 
 ```sh
 codex_home="${CODEX_HOME:-$HOME/.codex}"
@@ -27,6 +38,24 @@ mkdir -p "$codex_home/skills/advisor-codex" "$codex_home/agents"
 cp -i skills/advisor-codex/SKILL.md "$codex_home/skills/advisor-codex/SKILL.md"
 cp -i agents/advisor-codex.toml "$codex_home/agents/advisor-codex.toml"
 ```
+
+### Windows nativo
+
+Use o PowerShell na raiz do repositório.
+
+```powershell
+$codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
+$skillDir = Join-Path $codexHome 'skills/advisor-codex'
+$agentDir = Join-Path $codexHome 'agents'
+
+New-Item -ItemType Directory -Force -Path $skillDir, $agentDir | Out-Null
+Copy-Item -LiteralPath 'skills/advisor-codex/SKILL.md' -Destination (Join-Path $skillDir 'SKILL.md') -Confirm
+Copy-Item -LiteralPath 'agents/advisor-codex.toml' -Destination (Join-Path $agentDir 'advisor-codex.toml') -Confirm
+```
+
+O PowerShell pede confirmação antes de cada cópia. Os dois blocos usam `CODEX_HOME` quando definido e a pasta `.codex` do usuário nos demais casos.
+
+### Primeiro uso
 
 Abra uma nova sessão e selecione **GPT‑6.2 Sol** como modelo principal. Para pedir um parecer manualmente, cite `$advisor-codex` na mensagem:
 
